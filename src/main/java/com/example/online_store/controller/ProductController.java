@@ -24,9 +24,6 @@ public class ProductController {
     // 3. Внедряем сервис через автосвязывание
 
 
-    public ProductController(ProductRepository productRepository) {
-        this.productRepository = productRepository;
-    }
 
     private final ProductRepository productRepository;
 

@@ -35,14 +35,14 @@
 			<artifactId>spring-boot-starter</artifactId>
 		</dependency>
 
-		<!-- Для Maven -->
-		<!-- Для Maven -->
+
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.24</version> <!-- Актуальная версия -->
+			<version>1.18.30</version>
 			<scope>provided</scope>
 		</dependency>
+
 
 
 
@@ -63,9 +63,11 @@
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 
+		<!-- PostgreSQL -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
 		</dependency>
 
 

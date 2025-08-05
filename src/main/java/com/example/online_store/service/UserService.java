@@ -23,10 +23,10 @@ public class UserService {
 
     private final UserRepository userRepository;  // Инжектим репозиторий для работы с БД
 
-    @Autowired
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
     }
+
 
     // Создание пользователя
 
@@ -64,7 +64,6 @@ public class UserService {
     public void deleteUser(Long id) {
         userRepository.deleteById(id);  // Удаляем пользователя из БД
     }
-
 
 
 }

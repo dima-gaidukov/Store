@@ -23,9 +23,13 @@ public class UserController {
     @Autowired
     private final UserService userService;   // Инжектим сервис для бизнес-логики
 
-    public UserController(UserService userService) {
-        this.userService = userService;
+    @GetMapping
+    public ResponseEntity<List<User>> getAllUsers() {
+        List<User> users = userService.getAllUsers();
+        return ResponseEntity.ok(users);
     }
+
+
 
     // Создание пользователя (POST /api/users)
 
@@ -60,8 +64,5 @@ public class UserController {
         userService.deleteUser(id);  // Удаляем через сервис
         return ResponseEntity.noContent().build();  // HTTP 204 (No Content)
     }
-
-
-
 
 }
