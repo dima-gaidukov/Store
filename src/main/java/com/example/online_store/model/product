@@ -1,0 +1,70 @@
+Разберём код сущности Product для интернет-магазина на Java (Spring Boot) построчно с пояснениями:
+
+---
+
+-- 1. Импорты
+import javax.persistence.*;
+- Зачем: Подключаем аннотации JPA (Java Persistence API) для работы с базой данных.
+- Почему именно так: Без этих аннотаций Spring не сможет сопоставить класс с таблицей в БД.
+
+---
+
+-- 2. Класс и аннотация `@Entity`
+@Entity
+@Table(name = "products")
+public class Product {
+- `@Entity`: Помечает класс как сущность БД. Spring создаст для него таблицу.
+- `@Table(name = "products")`:
+  - Явно задаёт имя таблицы в БД (products).
+  - Без этой аннотации таблица назвалась бы Product (по имени класса).
+
+---
+
+-- 3. Поле `id` (первичный ключ)
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private Long id;
+- `@Id`: Указывает, что это поле — первичный ключ таблицы.
+- `@GeneratedValue(strategy = GenerationType.IDENTITY)`:
+  - Стратегия IDENTITY означает, что база данных (например, MySQL) сама генерирует уникальные значения id при вставке.
+  - Альтернативы: AUTO, SEQUENCE, но для большинства SQL-БД IDENTITY — оптимальный выбор.
+
+---
+
+-- 4. Поля `name` и `price`
+@Column(nullable = false)
+private String name;
+
+@Column(nullable = false)
+private double price;
+- `@Column(nullable = false)`:
+  - Поля name и price обязательны (аналог NOT NULL в SQL).
+  - Если попытаться сохранить Product без этих значений, Spring выбросит исключение.
+- Типы данных:
+  - String для name — текстовое название.
+  - double для price — число с плавающей точкой (для цены лучше использовать BigDecimal, но для простоты оставим double).
+
+---
+
+-- 5. Поле `description` (необязательное)
+private String description;
+- Почему без аннотации `@Column`:
+  - По умолчанию поле будет создано в БД как NULLABLE (может быть пустым).
+  - Если нужно ограничить длину, можно добавить @Column(length = 500).
+
+---
+
+-- 6. Геттеры и сеттеры
+// Пример для поля id
+public Long getId() {
+    return id;
+}
+
+public void setId(Long id) {
+    this.id = id;
+}
+- Зачем:
+  - Spring/JPA используют геттеры и сеттеры для доступа к полям.
+  - Без них работа с БД невозможна.
+- Почему не `public` поля:
+  - Нарушает инкапсуляцию. Геттеры/сеттеры дают контроль над данными (например, валидацию).

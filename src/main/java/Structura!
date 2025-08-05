@@ -1,0 +1,55 @@
+//com
+  └── example
+      └── onlinestore
+          ├── OnlineStoreApplication.java  // 📂 Главный класс для запуска
+          │
+          ├── model/ (или entity/ или domain/)  <-- ✅ ЗДЕСЬ находится Product.java
+          │   ├── Product.java
+          │   ├── User.java
+          │   └── Order.java
+          │
+          ├── repository/                  <-- ✅ ЗДЕСЬ вы создаете ProductRepository.java
+          │   ├── ProductRepository.java
+          │   ├── UserRepository.java
+          │   └── OrderRepository.java
+          │
+          ├── service/                     <-- 📂 Здесь будет жить бизнес-логика
+          │   ├── ProductService.java
+          │   ├── UserService.java
+          │   └── OrderService.java
+          │
+          ├── controller/ (или web/)       <-- 📂 Здесь будут "входные ворота" для запросов из браузера
+          │   ├── ProductController.java
+          │   ├── UserController.java
+          │   └── OrderController.java
+          │
+          └── dto/                         <-- 💡 Очень полезная папка для объектов передачи данных
+              ├── ProductDto.java
+              └── UserRegistrationDto.java
+
+
+//-- 👉 Что означает каждая папка (слой)?
+
+  - `model` (или entity)
+      - Что это? Описание ваших данных. Это классы, которые напрямую связаны с таблицами в базе данных. Они помечаются аннотацией @Entity.
+      - Пример: Product.java описывает, какие поля есть у товара (id, name, price).
+
+  - `repository`
+      - Что это? Интерфейсы для доступа к данным. Их задача — общаться с базой данных (выполнять SELECT, INSERT, UPDATE, DELETE).
+      - Пример: ProductRepository будет содержать методы вроде findById() или findAll().
+
+  - `service`
+      - Что это? Мозг вашего приложения. Здесь содержится вся бизнес-логика. Сервисы координируют работу репозиториев, выполняют расчеты и проверки.
+      - Пример: OrderService может иметь метод createOrder(), который сначала проверяет наличие товара на складе (через ProductRepository), затем списывает его и создает запись о заказе (через OrderRepository).
+
+  - `controller`
+      - Что это? Входная дверь вашего магазина. Контроллеры принимают HTTP-запросы (например, когда пользователь заходит на страницу /products) и решают, какой сервис вызвать для обработки этого запроса. Они помечаются @RestController.
+      - Пример: ProductController будет иметь метод для отображения списка всех товаров.
+
+  - `dto` (Data Transfer Object)
+      - Что это? "Контейнеры" для данных, которые вы отправляете пользователю или получаете от него. Это помогает не "светить" внутреннюю структуру ваших сущностей (Entity) наружу и передавать только нужную информацию.
+      - Пример: ProductDto может содержать только id, name и price, но не quantity (количество на складе), так как пользователю это знать не обязательно.
+
+  💡 Поток данных выглядит так:
+  Запрос от пользователя: Controller → Service → Repository → База Данных.
+  Ответ пользователю: База Данных → Repository → Service → Controller → Пользователь.

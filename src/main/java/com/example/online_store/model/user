@@ -1,0 +1,42 @@
+-- 2. Пояснение к коду:
+
+1. `@Repository`:
+   - Специальная аннотация Spring, которая помечает интерфейс как репозиторий
+   - Позволяет Spring обнаружить этот bean во время сканирования компонентов
+
+2. `JpaRepository<User, Long>`:
+   - Наследуемся от стандартного Spring Data JPA интерфейса
+   - User - тип сущности
+   - Long - тип первичного ключа
+   - Автоматически предоставляет:
+     - save() - сохранение/обновление
+     - findById() - поиск по ID
+     - findAll() - получение всех записей
+     - delete() - удаление
+     - и другие стандартные методы
+
+3. Кастомные методы:
+   - findByEmail - Spring Data JPA автоматически реализует этот метод по названию
+   - existsByEmail - проверка существования пользователя
+
+
+
+ //////////  -- 3. Дополнительные возможности:
+
+   Если нужно добавить сложные запросы, можно использовать @Query:
+   @Query("SELECT u FROM User u WHERE u.role = :role")
+   List<User> findAllByRole(@Param("role") Role role);
+   -- 4. Как использовать в сервисе:
+
+   Пример внедрения в сервисный класс:
+   @Service
+   @RequiredArgsConstructor // Lombok - создаст конструктор с зависимостями
+   public class UserService {
+       private final UserRepository userRepository;
+
+       public User getUserByEmail(String email) {
+           return userRepository.findByEmail(email)
+                   .orElseThrow(() -> new UserNotFoundException("User not found"));
+       }
+   }
+//////

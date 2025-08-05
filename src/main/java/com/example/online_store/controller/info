@@ -1,0 +1,32 @@
+//-- Пояснения к каждой строке
+  1. `@RestController`
+     — Говорит Spring, что это контроллер, возвращающий данные в формате JSON/XML (не HTML).
+
+  2. `@RequestMapping("/api/users")`
+     — Задает базовый путь для всех эндпоинтов (например, GET /api/users/1).
+
+  3. `@RequiredArgsConstructor`
+     — Lombok-аннотация: автоматически создает конструктор для userService.
+
+  4. `private final UserService userService`
+     — Инъекция зависимости сервиса (Spring сам подставит реализацию).
+
+  5. `@PostMapping`
+     — Обрабатывает POST-запросы на /api/users.
+
+  6. `@RequestBody User user`
+     — Преобразует JSON из запроса в объект User.
+
+  7. `ResponseEntity<User>`
+     — Обертка для HTTP-ответа (статус + тело).
+
+  8. `@GetMapping("/{id}")`
+     — Обрабатывает GET-запросы вида /api/users/1.
+
+  9. `@PathVariable Long id`
+     — Извлекает id из URL (например, 1 в /users/1).
+
+  10. `ResponseEntity.noContent()`
+      — Возвращает HTTP 204 (успешное удаление без тела ответа).
+
+  ---
